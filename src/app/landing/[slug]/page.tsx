@@ -1,9 +1,9 @@
 import { notFound } from "next/navigation";
 import LandingPage from "@/components/LandingPage";
 
-export async function generateStaticParams() {
-  return [];
-}
+// Landing pages are edited in the admin panel: render on demand so changes
+// are visible immediately instead of serving a cached build.
+export const dynamic = "force-dynamic";
 
 export default async function LandingSlugPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -21,9 +21,9 @@ export default async function LandingSlugPage({ params }: { params: Promise<{ sl
 
     // Get products, services, reviews
     const [products, services, reviews, settings] = await Promise.all([
-      sql(`SELECT * FROM products ORDER BY sort_order ASC`),
-      sql(`SELECT * FROM services ORDER BY sort_order ASC`),
-      sql(`SELECT * FROM reviews ORDER BY sort_order ASC`),
+      sql(`SELECT * FROM products ORDER BY sort_order ASC, id ASC`),
+      sql(`SELECT * FROM services ORDER BY sort_order ASC, id ASC`),
+      sql(`SELECT * FROM reviews ORDER BY sort_order ASC, id ASC`),
       sql(`SELECT * FROM site_settings`),
     ]);
 
@@ -59,9 +59,9 @@ export default async function LandingSlugPage({ params }: { params: Promise<{ sl
     try {
       const { default: sql } = await import("@/lib/db");
       const [products, services, reviews, settings] = await Promise.all([
-        sql(`SELECT * FROM products ORDER BY sort_order ASC`),
-        sql(`SELECT * FROM services ORDER BY sort_order ASC`),
-        sql(`SELECT * FROM reviews ORDER BY sort_order ASC`),
+        sql(`SELECT * FROM products ORDER BY sort_order ASC, id ASC`),
+        sql(`SELECT * FROM services ORDER BY sort_order ASC, id ASC`),
+        sql(`SELECT * FROM reviews ORDER BY sort_order ASC, id ASC`),
         sql(`SELECT * FROM site_settings`),
       ]);
       const settingsMap: Record<string, string> = {};

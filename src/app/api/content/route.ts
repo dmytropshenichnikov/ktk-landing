@@ -19,9 +19,9 @@ export async function GET() {
     await autoMigrate();
     
     let [products, services, reviews, settings] = await Promise.all([
-      sql(`SELECT * FROM products ORDER BY sort_order ASC`),
-      sql(`SELECT * FROM services ORDER BY sort_order ASC`),
-      sql(`SELECT * FROM reviews ORDER BY sort_order ASC`),
+      sql(`SELECT * FROM products ORDER BY sort_order ASC, id ASC`),
+      sql(`SELECT * FROM services ORDER BY sort_order ASC, id ASC`),
+      sql(`SELECT * FROM reviews ORDER BY sort_order ASC, id ASC`),
       sql(`SELECT * FROM site_settings`),
     ]);
 
@@ -60,9 +60,9 @@ export async function GET() {
         }
         // Refresh data
         [products, services, reviews, settings] = await Promise.all([
-          sql(`SELECT * FROM products ORDER BY sort_order ASC`),
-          sql(`SELECT * FROM services ORDER BY sort_order ASC`),
-          sql(`SELECT * FROM reviews ORDER BY sort_order ASC`),
+          sql(`SELECT * FROM products ORDER BY sort_order ASC, id ASC`),
+          sql(`SELECT * FROM services ORDER BY sort_order ASC, id ASC`),
+          sql(`SELECT * FROM reviews ORDER BY sort_order ASC, id ASC`),
           sql(`SELECT * FROM site_settings`),
         ]);
       } catch (seedError) {
